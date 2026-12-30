@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Complaint | AI-Based Police Complaint Portal</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/complaint.css') }}">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>AI-Based Police Complaint Portal</h1>
+        <p>SMART COMPLAINT MANAGEMENT SYSTEM</p>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="{{ url_for('home') }}" class="nav-logo">
+                Public Portal
+            </a>
+
+            <button class="menu-toggle"
+                    onclick="toggleMenu()"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="{{ url_for('home') }}">Home</a>
+
+                <a href="{{ url_for('home') }}#about">About Us</a>
+
+                <a href="{{ url_for('home') }}#services">Services</a>
+
+                <a href="{{ url_for('register_complaint') }}"
+                   class="nav-button">
+                    Register Complaint
+                </a>
+
+                <a href="{{ url_for('track_page') }}">
+                    Track Complaint
+                </a>
+
+                <a href="{{ url_for('logout') }}">
+                    Logout
+                </a>
+
+                <a href="/police-login">Police Login</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <div class="page-heading">
+
+            <span class="page-tag">
+                CITIZEN COMPLAINT SERVICES
+            </span>
+
+            <h2>Register Your Complaint</h2>
+
+            <p>
+                Your complaint matters. Please provide accurate details
+                about the incident.
+            </p>
+
+        </div>
+
+        <div class="form-card">
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="{{ url_for('submit_complaint') }}" method="POST">
+
+                <!-- COMPLAINT INFORMATION -->
+
+                <h3 class="section-title">
+                    Complaint Information
+                </h3>
+
+                <p class="section-description">
+                    Describe your complaint clearly so the AI system
+                    can identify its appropriate category.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="subject">
+                            Complaint Subject *
+                        </label>
+
+                        <input type="text"
+                               id="subject"
+                               name="subject"
+                               placeholder="Enter complaint subject"
+                               required>
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="description">
+                            Complaint Description *
+                        </label>
+
+                        <textarea id="description"
+                                  name="description"
+                                  placeholder="Describe what happened in detail..."
+                                  required></textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- INCIDENT DETAILS -->
+
+                <h3 class="section-title">
+                    Incident Details
+                </h3>
+
+                <p class="section-description">
+                    Provide the date, time and location where the incident occurred.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="incident_date">
+                            Incident Date *
+                        </label>
+
+                        <input type="date"
+                               id="incident_date"
+                               name="incident_date"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="incident_time">
+                            Incident Time *
+                        </label>
+
+                        <input type="time"
+                               id="incident_time"
+                               name="incident_time"
+                               required>
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="incident_address">
+                            Incident Address *
+                        </label>
+
+                        <input type="text"
+                               id="incident_address"
+                               name="incident_address"
+                               placeholder="Enter incident address"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="incident_area">
+                            Area *
+                        </label>
+
+                        <input type="text"
+                               id="incident_area"
+                               name="incident_area"
+                               placeholder="Enter area"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="incident_city">
+                            City *
+                        </label>
+
+                        <input type="text"
+                               id="incident_city"
+                               name="incident_city"
+                               placeholder="Enter city"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="incident_state">
+                            State *
+                        </label>
+
+                        <input type="text"
+                               id="incident_state"
+                               name="incident_state"
+                               placeholder="Enter state"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="incident_pincode">
+                            Pincode *
+                        </label>
+
+                        <input type="text"
+                               id="incident_pincode"
+                               name="incident_pincode"
+                               placeholder="Enter 6-digit pincode"
+                               pattern="[0-9]{6}"
+                               maxlength="6"
+                               inputmode="numeric"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <!-- SUBMIT -->
+
+                <button type="submit" class="submit-btn">
+                    Submit Complaint
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('home') }}" class="back-link">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            <strong>AI-Based Police Complaint Portal</strong>
+        </p>
+
+        <p class="footer-subtitle">
+            Smart Technology for Better Complaint Management
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

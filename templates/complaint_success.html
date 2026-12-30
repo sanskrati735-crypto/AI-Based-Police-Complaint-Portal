@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint Submitted Successfully | AI-Based Police Complaint Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/complaint_sucess.css') }}">
+    
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+        <div class="header-content">
+            <h1>AI-Based Police Complaint Portal</h1>
+            <p>SMART COMPLAINT MANAGEMENT SYSTEM</p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <div class="nav-container">
+
+            <button class="menu-toggle" id="menuToggle"
+                    type="button" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="/register">Citizen Registration / Login</a>
+                <a href="{{ url_for('register_complaint') }}">Register Complaint</a>
+                <a href="{{ url_for('track_page') }}">Track Complaint</a>
+                <a href="/police-login">Police Login</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <div class="container">
+
+            <div class="success-icon">✓</div>
+
+            <h2>Complaint Submitted Successfully!</h2>
+
+            <p class="subtitle">
+                Your complaint has been registered successfully.
+                Please save your Complaint ID for future tracking.
+            </p>
+
+            <!-- COMPLAINT DETAILS -->
+
+            <div class="details">
+
+                <div class="detail-row">
+                    <span>Complaint ID</span>
+                    <span class="complaint-id">{{ complaint_id }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>AI Predicted Category</span>
+                    <span>{{ category }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>AI Confidence</span>
+                    <span>{{ confidence }}%</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Priority</span>
+                    <span>{{ priority }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Status</span>
+                    <span>Submitted</span>
+                </div>
+
+            </div>
+
+            <!-- MANUAL REVIEW NOTICE -->
+
+            {% if review_required %}
+                <div class="review-note">
+                    <strong>Manual Review Required</strong><br>
+                    Your complaint has been flagged for manual review
+                    by the concerned authority.
+                </div>
+            {% endif %}
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="buttons">
+
+                <a href="{{ url_for('track_page') }}" class="btn">
+                    Track Your Complaint
+                </a>
+
+                <a href="{{ url_for('home') }}" class="btn btn-secondary">
+                    Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>AI-Based Police Complaint Portal</p>
+        <p>Making complaint management simpler and more accessible.</p>
+        <p>© 2026 All Rights Reserved.</p>
+    </footer>
+
+    <!-- MOBILE NAVIGATION -->
+
+<script src="{{ url_for('static', filename='js/complaint_success.js') }}"></script>
+
+</body>
+</html>

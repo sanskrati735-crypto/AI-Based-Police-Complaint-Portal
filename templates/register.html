@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Registration | AI-Based Police Complaint Portal</title>
+
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">s
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>AI-Based Police Complaint Portal</h1>
+        <p>SMART COMPLAINT MANAGEMENT SYSTEM</p>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="nav-logo">Public Portal</a>
+
+            <button class="menu-toggle"
+                    onclick="toggleMenu()"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="/">Home</a>
+
+                <a href="/#about">About Us</a>
+
+                <a href="/#services">Services</a>
+
+                {% if logged_in and citizen_id %}
+
+                    <a href="/register-complaint">Register Complaint</a>
+
+                    <a href="/track">Track Complaint</a>
+
+                    <a href="/logout" class="nav-button">Logout</a>
+
+                {% else %}
+
+                    <a href="/register" class="nav-button">
+                        Citizen Registration / Login
+                    </a>
+
+                {% endif %}
+
+                <a href="/police-login">Police Login</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <div class="page-heading">
+
+            <span class="page-tag">
+                CITIZEN ACCOUNT SERVICES
+            </span>
+
+            <h2>Citizen Registration & Login</h2>
+
+            <p>
+                Create your account or log in to access the complaint portal.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% if logged_in %}
+
+                {% if citizen_id %}
+
+                    <div class="welcome">
+
+                        <h2>Welcome, {{ citizen_name }}!</h2>
+
+                        <p>
+                            Your citizen profile is already registered.
+                            You can now submit and track complaints.
+                        </p>
+
+                        <a href="{{ url_for('register_complaint') }}"
+                           class="submit-button"
+                           style="display:block; text-decoration:none;">
+                            Go to Register Complaint
+                        </a>
+
+                    </div>
+
+                {% else %}
+
+                    <h2>Complete Your Citizen Profile</h2>
+
+                    <p class="description">
+                        Please provide your details to complete your registration.
+                    </p>
+
+                    <form action="{{ url_for('complete_profile') }}" method="POST">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" name="full_name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Mobile Number</label>
+                                <input type="tel" name="mobile_number" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Age</label>
+                                <input type="number" name="age"
+                                       min="18" max="120" value="18" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Gender</label>
+                                <select name="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Email Address</label>
+                                <input type="email" name="email" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Full Address</label>
+                                <textarea name="address" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Area</label>
+                                <input type="text" name="area" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" name="city" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>State</label>
+                                <input type="text" name="state" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Pincode</label>
+                                <input type="text" name="pincode" required>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            Save Profile
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            {% else %}
+
+                <div class="tabs">
+
+                    <button type="button"
+                            class="tab-button active"
+                            onclick="showTab('registration', this)">
+                        New Citizen Registration
+                    </button>
+
+                    <button type="button"
+                            class="tab-button"
+                            onclick="showTab('login', this)">
+                        Citizen Login
+                    </button>
+
+                </div>
+
+                <!-- NEW CITIZEN REGISTRATION -->
+
+                <div id="registration" class="tab-content active">
+
+                    <h2>Create Your Citizen Account</h2>
+
+                    <p class="description">
+                        Enter your details to create a new citizen account.
+                    </p>
+
+                    <form action="{{ url_for('register_citizen') }}" method="POST">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" name="full_name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Mobile Number</label>
+                                <input type="tel" name="mobile_number" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Age</label>
+                                <input type="number" name="age"
+                                       min="18" max="120" value="18" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Gender</label>
+                                <select name="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Email Address</label>
+                                <input type="email" name="email" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Full Address</label>
+                                <textarea name="address" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Area</label>
+                                <input type="text" name="area" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" name="city" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>State</label>
+                                <input type="text" name="state" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Pincode</label>
+                                <input type="text" name="pincode" required>
+                            </div>
+
+                            <!-- CREATE PASSWORD -->
+
+                            <div class="form-group">
+                                <label>Create Password</label>
+
+                                <div class="password-wrapper">
+                                    <input type="password"
+                                           name="password"
+                                           id="password"
+                                           minlength="6"
+                                           required>
+
+                                    <span class="toggle-password"
+                                          onclick="togglePassword('password', this)">👁</span>
+                                </div>
+                            </div>
+
+                            <!-- CONFIRM PASSWORD -->
+
+                            <div class="form-group">
+                                <label>Confirm Password</label>
+
+                                <div class="password-wrapper">
+                                    <input type="password"
+                                           name="confirm_password"
+                                           id="confirm_password"
+                                           minlength="6"
+                                           required>
+
+                                    <span class="toggle-password"
+                                          onclick="togglePassword('confirm_password', this)">👁</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            Register Account
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- CITIZEN LOGIN -->
+
+                <div id="login" class="tab-content">
+
+                    <h2>Citizen Login</h2>
+
+                    <p class="description">
+                        Log in using your registered email address and password.
+                    </p>
+
+                    <form action="{{ url_for('citizen_login') }}" method="POST">
+
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" name="login_email" required>
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Password</label>
+
+                            <div class="password-wrapper">
+                                <input type="password"
+                                       name="login_password"
+                                       id="login_password"
+                                       required>
+
+                                <span class="toggle-password"
+                                      onclick="togglePassword('login_password', this)">👁</span>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            Login
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p><strong>AI-Based Police Complaint Portal</strong></p>
+
+        <p class="footer-subtitle">
+            Smart Technology for Better Complaint Management
+        </p>
+
+    </footer>
+
+   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+   <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+</body>
+</html>

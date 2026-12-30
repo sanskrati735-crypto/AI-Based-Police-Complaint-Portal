@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Complaint | AI-Based Police Complaint Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/track.css') }}">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+        <div class="header-content">
+            <h1>AI-Based Police Complaint Portal</h1>
+            <p>SMART COMPLAINT MANAGEMENT SYSTEM</p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <div class="nav-container">
+
+            <button class="menu-toggle" id="menuToggle"
+                    type="button" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="/register">Citizen Registration / Login</a>
+                <a href="{{ url_for('register_complaint') }}">Register Complaint</a>
+                <a href="{{ url_for('track_page') }}" class="active">Track Complaint</a>
+                <a href="/police-login">Police Login</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <div class="container">
+
+            <div class="header">
+
+                <div class="tracking-icon">⌕</div>
+
+                <h2>Track Your Complaint</h2>
+
+                <p>
+                    Stay informed about your complaint.
+                    Enter your Complaint ID below to check
+                    its latest status.
+                </p>
+
+            </div>
+
+            <div class="info-box">
+                <strong>Important:</strong>
+                Please enter the Complaint ID provided
+                after successfully submitting your complaint.
+            </div>
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- TRACKING FORM -->
+
+            <form action="{{ url_for('track_complaint') }}" method="POST">
+
+                <label for="complaint_id">Complaint ID</label>
+
+                <input
+                    type="text"
+                    id="complaint_id"
+                    name="complaint_id"
+                    placeholder="Example: CMP-XXXXXXXXXX"
+                    required
+                >
+
+                <button type="submit" class="submit-btn">
+                    Track Complaint
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('home') }}" class="back-link">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>AI-Based Police Complaint Portal</p>
+        <p>Making complaint management simpler and more accessible.</p>
+        <p>© 2026 All Rights Reserved.</p>
+    </footer>
+
+    <!-- MOBILE NAVIGATION SCRIPT -->
+
+   <script src="{{ url_for('static', filename='js/track.js') }}"></script>
+
+</body>
+</html>

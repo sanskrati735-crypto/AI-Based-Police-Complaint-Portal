@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Police Dashboard | AI-Based Police Complaint Portal</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/police_dashboard.css') }}">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>AI-Based Police Complaint Portal</h1>
+        <p>SMART COMPLAINT MANAGEMENT SYSTEM</p>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="nav-logo">Police Dashboard</a>
+
+            <button class="menu-toggle"
+                    onclick="toggleMenu()"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="/">Home</a>
+
+                <a href="/logout" class="nav-button">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <div class="page-heading">
+
+            <h2>Police Branch Dashboard</h2>
+
+            <p>
+                Manage complaints and view citizen records assigned to your branch.
+            </p>
+
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- OFFICER INFORMATION -->
+
+        <section class="card">
+
+            <h3>Officer Information</h3>
+
+            <div class="officer-grid">
+
+                <div class="officer-detail">
+                    <span>Officer Name</span>
+                    <strong>{{ officer.full_name }}</strong>
+                </div>
+
+                <div class="officer-detail">
+                    <span>Username</span>
+                    <strong>{{ officer.username }}</strong>
+                </div>
+
+                <div class="officer-detail">
+                    <span>Badge Number</span>
+                    <strong>{{ officer.badge_number or "Not Available" }}</strong>
+                </div>
+
+                <div class="officer-detail">
+                    <span>Branch Name</span>
+                    <strong>{{ branch.branch_name }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COMPLAINT STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Complaints</p>
+                <h2>{{ stats.total }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Submitted</p>
+                <h2>{{ stats.submitted }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Reviewed</p>
+                <h2>{{ stats.reviewed }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>In Progress</p>
+                <h2>{{ stats.in_progress }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed</p>
+                <h2>{{ stats.completed }}</h2>
+            </div>
+
+        </section>
+
+        <!-- COMPLAINT RECORDS -->
+
+        <section class="card">
+
+            <h3>Branch Complaint Records</h3>
+
+            <p style="color:#77796F; margin-bottom:18px;">
+                Complaints are displayed with the latest records first.
+            </p>
+
+            {% if complaints %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Complaint Details</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Date & Time</th>
+                                <th>Citizen Name</th>
+                                <th>Mobile Number</th>
+                                <th>Email</th>
+                                <th>Citizen Address</th>
+                                <th>Status</th>
+                                <th>Update Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for complaint in complaints %}
+
+                                <tr>
+
+                                    <td>
+                                        <strong>{{ complaint.complaint_id }}</strong>
+                                    </td>
+
+                                    <td>
+                                        <strong>{{ complaint.subject }}</strong>
+                                        <p>{{ complaint.description }}</p>
+                                    </td>
+
+                                    <td>{{ complaint.category }}</td>
+
+                                    <td>{{ complaint.priority }}</td>
+
+                                    <td>
+                                        {{ complaint.created_at }}
+                                    </td>
+
+                                    <td>{{ complaint.citizen_name }}</td>
+
+                                    <td>{{ complaint.citizen_mobile }}</td>
+
+                                    <td>{{ complaint.citizen_email }}</td>
+
+                                    <td>
+                                        {{ complaint.citizen_address }},
+                                        {{ complaint.citizen_area }},
+                                        {{ complaint.citizen_city }},
+                                        {{ complaint.citizen_state }} -
+                                        {{ complaint.citizen_pincode }}
+                                    </td>
+
+                                    <td>
+                                        <span class="status-label">
+                                            {{ complaint.status }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+
+                                        <form class="status-form"
+                                              action="{{ url_for('update_complaint_status') }}"
+                                              method="POST">
+
+                                            <input type="hidden"
+                                                   name="complaint_id"
+                                                   value="{{ complaint.complaint_id }}">
+
+                                            <select name="status" required>
+
+                                                <option value="Submitted"
+                                                    {% if complaint.status == "Submitted" %}selected{% endif %}>
+                                                    Submitted
+                                                </option>
+
+                                                <option value="Reviewed"
+                                                    {% if complaint.status == "Reviewed" %}selected{% endif %}>
+                                                    Reviewed
+                                                </option>
+
+                                                <option value="In Progress"
+                                                    {% if complaint.status == "In Progress" %}selected{% endif %}>
+                                                    In Progress
+                                                </option>
+
+                                                <option value="Completed"
+                                                    {% if complaint.status == "Completed" %}selected{% endif %}>
+                                                    Completed
+                                                </option>
+
+                                            </select>
+
+                                            <button type="submit"
+                                                    class="update-button">
+                                                Update
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-message">
+                    <h3>No Complaints Found</h3>
+                    <p>There are currently no complaints assigned to your branch.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p><strong>AI-Based Police Complaint Portal</strong></p>
+
+        <p class="footer-subtitle">
+            Smart Technology for Better Complaint Management
+        </p>
+
+    </footer>
+
+<script src="{{ url_for('static', filename='js/police_dashboard.js') }}"></script>
+
+</body>
+</html>
